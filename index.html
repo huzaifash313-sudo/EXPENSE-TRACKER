@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Expense Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body class="light landing-active">
+    <div id="landingPage" class="landing">
+      <div class="content">
+        <h1>Welcome to Expense Manager</h1>
+        <ul>
+          <li>💰 Track your daily expenses easily</li>
+          <li>📊 Beautiful charts & reports</li>
+          <li>🔍 Smart search & filters</li>
+          <li>⬇ Export data to JSON & CSV</li>
+        </ul>
+        <button id="getStartedBtn" class="get-started-btn">Get Started</button>
+      </div>
+    </div>
+    <div id="appContainer" class="hidden">
+      <aside class="leftbar">
+        <div class="brand">Expense Manager</div>
+        <div class="exports">
+          <button id="exportJson">⬇ Export JSON</button>
+          <button id="exportCsv">⬇ Export CSV</button>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-btn active" data-view="home">Home</button>
+          <button class="nav-btn" data-view="add">Add Expense</button>
+          <button class="nav-btn" data-view="history">History</button>
+          <button class="nav-btn" data-view="charts">Charts</button>
+          <button class="nav-btn" data-view="reports">Reports</button>
+        </nav>
+      </aside>
+
+      <header class="topbar">
+        <button class="hamburger" id="hamburgerBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="search-area">
+          <input id="globalSearch" placeholder="Quick search (desc, category, amount)..." />
+        </div>
+        <div class="top-right">
+          <button id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section id="home" class="view active">
+          <div class="welcome">
+            <h1>Welcome to Expense Manager</h1>
+            <p>
+              Organize expenses, monitor categories, and view beautiful reports.
+              Track your spending quickly and securely across devices.
+            </p>
+          </div>
+          <div class="cards-grid" id="overviewCards"></div>
+        </section>
+        <section id="add" class="view">
+          <div class="form-card">
+            <h2 id="formTitle">Add New Expense</h2>
+            <form id="expenseForm">
+              <div class="row">
+                <label>Amount</label>
+                <input type="number" id="amount" required min="0" step="0.01" placeholder="0.00" />
+              </div>
+              <div class="row">
+                <label>Category</label>
+                <div class="category-grid" id="categoryGrid"></div>
+              </div>
+              <div class="row">
+                <label>Description</label>
+                <input type="text" id="description" placeholder="Short description" />
+              </div>
+              <div class="row">
+                <label>Date</label>
+                <input type="date" id="dateInput" />
+              </div>
+              <div class="row actions">
+                <button type="submit" id="addBtn">➕ Add</button>
+              </div>
+            </form>
+          </div>
+          <div class="expense-cards" id="recentBoxes"></div>
+        </section>
+        <section id="history" class="view">
+          <div class="controls">
+            <input id="searchInput" placeholder="Search description or amount" />
+            <select id="filterCategory">
+              <option value="all">All Categories</option>
+            </select>
+            <input type="date" id="fromDate" />
+            <input type="date" id="toDate" />
+            <button id="clearFilter">Clear</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+        <section id="charts" class="view">
+          <div class="charts-wrap">
+            <div class="chart-card">
+              <h3>Spending by Category</h3>
+              <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Monthly Spending</h3>
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+        </section>
+        <section id="reports" class="view">
+          <div id="reportCards" class="report-cards"></div>
+        </section>
+      </main>
+    </div>
+    <div id="detailModal" class="modal hidden">
+      <div class="modal-content">
+        <button class="closeModal">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div id="overlay" class="overlay"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
